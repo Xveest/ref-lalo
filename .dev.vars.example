@@ -1,0 +1,2 @@
+APP_PASSWORD=cambia-esta-clave
+SESSION_SECRET=reemplaza-con-secreto-aleatorio-de-32-caracteres-minimo

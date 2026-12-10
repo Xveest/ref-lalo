@@ -1,0 +1,14 @@
+{
+  "name": "Refaccionaria · Registro de ventas",
+  "short_name": "Ventas",
+  "description": "Registro diario de ventas de la refaccionaria.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16140F",
+  "theme_color": "#16140F",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

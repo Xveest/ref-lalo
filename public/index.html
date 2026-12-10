@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16140F">
+  <title>Refaccionaria · Registro de ventas</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/img/icono.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+  <link rel="apple-touch-icon" href="/img/icon-192.png">
+  <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <!-- Iconos (sprite). Se usan con <svg class="ico"><use href="#i-nombre"/></svg> -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-tuerca" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16 1.5 28.6 8.75v14.5L16 30.5 3.4 23.25V8.75L16 1.5Zm0 8.7a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6Z"/></symbol>
+      <symbol id="i-ventas" viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20 8H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+      <symbol id="i-hoy" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9.5 8h5M9.5 12h5"/></symbol>
+      <symbol id="i-historial" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.5h14"/></symbol>
+      <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17l-1 3Z"/><path d="m14.5 7.5 3 3"/></symbol>
+      <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+      <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+      <symbol id="i-salir" viewBox="0 0 24 24"><path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10M14.5 8l4 4-4 4M18.5 12H9.5"/></symbol>
+      <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+      <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-izq" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+      <symbol id="i-der" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+      <symbol id="i-abajo" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+      <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       ACCESO
+       ========================================================= -->
+  <section id="acceso" class="acceso oculto" aria-labelledby="acceso-titulo">
+    <div class="acceso-marca">
+      <svg class="acceso-tuerca" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-tuerca"/></svg>
+      <p class="acceso-lema">Registro diario<br>de ventas</p>
+      <p class="acceso-pie">Refaccionaria</p>
+    </div>
+
+    <form id="form-login" class="acceso-form" novalidate>
+      <h1 id="acceso-titulo" class="acceso-titulo">Entrar</h1>
+      <p class="acceso-sub">Escribe la contraseña del mostrador.</p>
+
+      <label class="campo-label" for="input-clave">Contraseña</label>
+      <div class="clave-wrap">
+        <input id="input-clave" class="campo-input" type="password" name="clave" autocomplete="current-password" required>
+        <button id="btn-ver-clave" class="btn-icono btn-ver-clave" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+          <svg class="ico"><use href="#i-ojo"/></svg>
+        </button>
+      </div>
+
+      <p id="login-error" class="msg-error oculto" role="alert"></p>
+      <button id="btn-login" class="btn btn--rojo btn--grande" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <!-- =========================================================
+       APLICACIÓN
+       ========================================================= -->
+  <div id="app" class="app oculto" data-vista="ventas">
+
+    <!-- Barra lateral (escritorio) -->
+    <aside class="lateral" aria-label="Menú principal">
+      <div class="marca">
+        <svg class="marca-tuerca" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-tuerca"/></svg>
+        <div>
+          <strong class="marca-nombre">Refaccionaria</strong>
+          <span class="marca-sub">Registro de ventas</span>
+        </div>
+      </div>
+
+      <nav class="lateral-nav" aria-label="Secciones">
+        <button class="nav-item" type="button" data-ir="ventas">
+          <svg class="ico"><use href="#i-ventas"/></svg><span>Ventas</span>
+        </button>
+        <button class="nav-item" type="button" data-ir="historial">
+          <svg class="ico"><use href="#i-historial"/></svg><span>Historial</span>
+        </button>
+      </nav>
+
+      <div class="lateral-pie">
+        <button class="nav-item nav-item--suave" type="button" data-accion="exportar">
+          <svg class="ico"><use href="#i-descarga"/></svg><span>Exportar a Excel</span>
+        </button>
+        <button class="nav-item nav-item--suave" type="button" data-accion="tema">
+          <svg class="ico" data-tema-ico><use href="#i-luna"/></svg><span data-tema-txt>Modo oscuro</span>
+        </button>
+        <button class="nav-item nav-item--suave" type="button" data-accion="salir">
+          <svg class="ico"><use href="#i-salir"/></svg><span>Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Cabecera móvil -->
+    <header class="movil-cabecera">
+      <div class="marca marca--compacta">
+        <svg class="marca-tuerca" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-tuerca"/></svg>
+        <strong class="marca-nombre">Refaccionaria</strong>
+      </div>
+      <button class="btn-icono btn-icono--oscuro" type="button" data-accion="menu" aria-label="Menú">
+        <svg class="ico"><use href="#i-menu"/></svg>
+      </button>
+    </header>
+
+    <!-- 1. VENTAS: catálogo -->
+    <main class="zona zona-ventas" aria-label="Catálogo de productos">
+      <header class="zona-cabecera">
+        <div>
+          <h1 class="zona-titulo">Productos</h1>
+          <p class="zona-sub">Elige la cantidad y toca <b>Vender</b> para registrarla.</p>
+        </div>
+
+        <div class="fecha" role="group" aria-label="Fecha del registro">
+          <button id="btn-dia-ant" class="btn-icono" type="button" aria-label="Día anterior">
+            <svg class="ico"><use href="#i-izq"/></svg>
+          </button>
+          <button id="btn-fecha" class="fecha-valor" type="button" aria-label="Elegir fecha">
+            <span id="fecha-etiqueta" class="fecha-etiqueta"></span>
+            <span id="fecha-texto" class="fecha-texto"></span>
+          </button>
+          <input id="input-fecha" class="fecha-input" type="date" tabindex="-1" aria-hidden="true">
+          <button id="btn-dia-sig" class="btn-icono" type="button" aria-label="Día siguiente">
+            <svg class="ico"><use href="#i-der"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="herramientas">
+        <div class="buscador">
+          <svg class="ico buscador-ico" aria-hidden="true"><use href="#i-buscar"/></svg>
+          <label class="sr-only" for="buscador">Buscar producto</label>
+          <input id="buscador" class="buscador-input" type="search" placeholder="Buscar producto o marca   ( / )" autocomplete="off" spellcheck="false">
+          <button id="btn-limpiar-busqueda" class="btn-icono buscador-limpiar oculto" type="button" aria-label="Limpiar búsqueda">
+            <svg class="ico"><use href="#i-cerrar"/></svg>
+          </button>
+        </div>
+
+        <div class="herramientas-acciones">
+          <label id="wrap-ver-bajas" class="check oculto">
+            <input id="chk-ver-bajas" type="checkbox"><span>Ver bajas</span>
+          </label>
+          <button id="btn-nuevo-producto" class="btn btn--rojo oculto" type="button">
+            <svg class="ico"><use href="#i-mas"/></svg>Nuevo producto
+          </button>
+          <button id="btn-modo-editar" class="btn btn--borde" type="button" aria-pressed="false" aria-label="Editar productos">
+            <svg class="ico"><use href="#i-editar"/></svg><span id="txt-modo-editar">Editar productos</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="chips" class="chips" role="group" aria-label="Filtrar por tipo"></div>
+
+      <div id="aviso-fecha" class="aviso-fecha oculto" role="status">
+        <span id="aviso-fecha-txt"></span>
+        <button id="btn-aviso-hoy" class="btn btn--mini" type="button">Volver a hoy</button>
+      </div>
+
+      <div id="catalogo" class="catalogo"></div>
+    </main>
+
+    <!-- 2. VENTAS DEL DÍA -->
+    <aside class="zona zona-hoy" aria-label="Ventas del día">
+      <header class="hoy-cabecera">
+        <h2 class="hoy-titulo">Ventas del día</h2>
+        <span id="hoy-chip" class="chip-fecha"></span>
+      </header>
+
+      <ul id="hoy-lista" class="hoy-lista"></ul>
+
+      <footer class="hoy-pie">
+        <dl class="hoy-datos">
+          <div><dt>Ventas</dt><dd id="hoy-ventas">0</dd></div>
+          <div><dt>Piezas</dt><dd id="hoy-piezas">0</dd></div>
+        </dl>
+        <div class="hoy-total">
+          <span>Total del día</span>
+          <strong id="hoy-total">$0.00</strong>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- 3. HISTORIAL -->
+    <section class="zona zona-historial" aria-label="Historial de ventas">
+      <header class="zona-cabecera">
+        <div>
+          <h1 class="zona-titulo">Historial</h1>
+          <p class="zona-sub">Todos los días del mes. Toca un día para ver qué se vendió.</p>
+        </div>
+
+        <div class="fecha" role="group" aria-label="Mes">
+          <button id="btn-mes-ant" class="btn-icono" type="button" aria-label="Mes anterior">
+            <svg class="ico"><use href="#i-izq"/></svg>
+          </button>
+          <span id="mes-texto" class="fecha-valor fecha-valor--fijo"></span>
+          <button id="btn-mes-sig" class="btn-icono" type="button" aria-label="Mes siguiente">
+            <svg class="ico"><use href="#i-der"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <dl class="resumen-mes">
+        <div><dt>Vendido en el mes</dt><dd id="mes-vendido">$0.00</dd></div>
+        <div><dt>Piezas</dt><dd id="mes-piezas">0</dd></div>
+        <div><dt>Días con ventas</dt><dd id="mes-dias">0</dd></div>
+        <button id="btn-exportar-mes" class="btn btn--borde" type="button">
+          <svg class="ico"><use href="#i-descarga"/></svg>Descargar mes
+        </button>
+      </dl>
+
+      <ol id="historial-lista" class="dias"></ol>
+    </section>
+
+    <!-- Pestañas inferiores (móvil / tablet) -->
+    <nav class="tabs" aria-label="Vistas">
+      <button class="tab" type="button" data-ir="ventas">
+        <svg class="ico"><use href="#i-ventas"/></svg><span>Productos</span>
+      </button>
+      <button class="tab" type="button" data-ir="hoy">
+        <svg class="ico"><use href="#i-hoy"/></svg><span>Hoy</span>
+        <b id="tab-contador" class="tab-contador oculto">0</b>
+      </button>
+      <button class="tab" type="button" data-ir="historial">
+        <svg class="ico"><use href="#i-historial"/></svg><span>Historial</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       VENTANAS
+       ========================================================= -->
+  <div id="modal-producto" class="velo oculto" role="dialog" aria-modal="true" aria-labelledby="prod-titulo">
+    <form id="form-producto" class="hoja" novalidate>
+      <header class="hoja-cabecera">
+        <h2 id="prod-titulo" class="hoja-titulo">Producto</h2>
+        <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button>
+      </header>
+
+      <div class="campo">
+        <label class="campo-label" for="prod-categoria">Categoría</label>
+        <input id="prod-categoria" class="campo-input" type="text" list="lista-categorias" maxlength="80" required>
+        <datalist id="lista-categorias"></datalist>
+      </div>
+      <div class="campo">
+        <label class="campo-label" for="prod-nombre">Nombre</label>
+        <input id="prod-nombre" class="campo-input" type="text" maxlength="120" required>
+      </div>
+      <div class="campo">
+        <label class="campo-label" for="prod-precio">Precio (MXN)</label>
+        <input id="prod-precio" class="campo-input" type="number" step="0.01" min="0" inputmode="decimal" required>
+        <span class="campo-ayuda">Cambiar el precio no modifica las ventas ya registradas.</span>
+      </div>
+      <label id="prod-activo-grupo" class="check oculto">
+        <input id="prod-activo" type="checkbox" checked><span>Producto activo (se puede vender)</span>
+      </label>
+
+      <p id="prod-error" class="msg-error oculto" role="alert"></p>
+
+      <footer class="hoja-pie">
+        <button class="btn btn--borde" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn--rojo" type="submit">Guardar</button>
+      </footer>
+    </form>
+  </div>
+
+  <div id="modal-exportar" class="velo oculto" role="dialog" aria-modal="true" aria-labelledby="exp-titulo">
+    <form id="form-exportar" class="hoja" novalidate>
+      <header class="hoja-cabecera">
+        <h2 id="exp-titulo" class="hoja-titulo">Exportar a Excel</h2>
+        <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button>
+      </header>
+      <p class="campo-ayuda">Descarga las ventas del rango en un archivo CSV que abre directo en Excel.</p>
+      <div class="campos-fila">
+        <div class="campo">
+          <label class="campo-label" for="exp-desde">Desde</label>
+          <input id="exp-desde" class="campo-input" type="date" required>
+        </div>
+        <div class="campo">
+          <label class="campo-label" for="exp-hasta">Hasta</label>
+          <input id="exp-hasta" class="campo-input" type="date" required>
+        </div>
+      </div>
+      <footer class="hoja-pie">
+        <button class="btn btn--borde" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn--rojo" type="submit">Descargar</button>
+      </footer>
+    </form>
+  </div>
+
+  <div id="modal-menu" class="velo velo--abajo oculto" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="hoja hoja--menu">
+      <button class="nav-item nav-item--claro" type="button" data-accion="exportar">
+        <svg class="ico"><use href="#i-descarga"/></svg><span>Exportar a Excel</span>
+      </button>
+      <button class="nav-item nav-item--claro" type="button" data-accion="tema">
+        <svg class="ico" data-tema-ico><use href="#i-luna"/></svg><span data-tema-txt>Modo oscuro</span>
+      </button>
+      <button class="nav-item nav-item--claro" type="button" data-accion="salir">
+        <svg class="ico"><use href="#i-salir"/></svg><span>Cerrar sesión</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

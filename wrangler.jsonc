@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "refaccionaria",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kardex-db",
+      "database_id": "faa5d22d-58a2-450f-9505-e3f20d98f910"
+    }
+  ]
+}
